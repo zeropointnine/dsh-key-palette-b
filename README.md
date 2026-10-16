@@ -28,10 +28,16 @@ In the browser:
 1. Press `Cmd+/` on macOS or `Ctrl+/` elsewhere to open the palette.
 2. Press **Record** beside an action, then press your key combination.
 3. **Clear** unbinds one action. **Reset defaults** resets only the built-in
-   actions; external bindings are preserved.
+   actions; external bindings are preserved unless a restored default needs
+   the same key, in which case the external binding is cleared.
 
 The same binding UI is available under **Settings → Shortcuts**. Bindings
-persist in `localStorage` under `dsh.key-palette-b.v1`.
+persist in `localStorage` under `dsh.key-palette-b.v2`; older
+`dsh.key-palette-b.v1` data is converted on first load and left in place.
+
+A key combination can be bound to at most one action. Bindings identify the
+physical key plus the exact modifiers, so a combination is the same shortcut
+however it was typed or written, and recording rejects one already in use.
 
 ## Built-in actions
 
@@ -44,6 +50,7 @@ saved user binding takes precedence over its default.
 | `session-prev` | Previous Session | `Mod+Shift+[` |
 | `session-next` | Next Session | `Mod+Shift+]` |
 | `toggle-sidebar` | Toggle Sidebar | `Mod+Shift+E` |
+| `show-conversation` | Show Conversation | Unbound |
 | `toggle-right-sidebar` | Toggle Right Sidebar | Unbound |
 | `focus-composer` | Focus Composer | Unbound |
 | `focus-search` | Focus Session Search | `Mod+Shift+F` |
@@ -54,8 +61,9 @@ saved user binding takes precedence over its default.
 
 `Mod` means `Cmd` on macOS and `Ctrl` elsewhere. The fixed palette trigger also
 accepts a full-width slash: `Mod+／`. Browser- or OS-reserved combinations may
-not reach the page and therefore may not work. The `[` and `]` defaults match
-the physical bracket keys, so they remain stable across keyboard layouts.
+not reach the page and therefore may not work. Every binding matches a
+physical key position (US-layout names), so it stays on the same key across
+keyboard layouts and is unaffected by Shift changing the typed character.
 
 See [docs/hotkeys.md](docs/hotkeys.md) for each built-in action's implementation
 and maintenance notes.
@@ -129,9 +137,23 @@ TypeScript integration guide.
 - **Styling**: the palette uses the shared `Modal` primitive from
   `@deepseek-ai/dsh-client-ui-primitives` when available through the shell's
   frozen module table. If it is unavailable, the plugin falls back to local
-  chrome built entirely from the global `--dsw-*` design tokens.
+  chrome built entirely from the global `--dsw-*` design tokens. Either way a
+  single `<style>` tag is injected into `document.head` for the palette chrome
+  and removed on unload; a `window` guard prevents double mounting when two
+  install channels overlap.
 - **Dispatch**: one capture-phase `window` `keydown` listener matches bindings
   and invokes actions. Repeated and IME-composition events are ignored.
+- **Action backends**: most built-ins call public `ctx` services
+  (`uiWorkspace`, `layout`, `sidebarRight`, theme, locale). Three are
+  deliberate DOM reach-outs where no service or event exists:
+  `focus-composer` focuses the `[data-composer-input]` element directly,
+  `focus-search` reads `[data-sidebar-collapsed]`, toggles the sidebar, and
+  clicks the search button by its localized accessible name after the column
+  slide, and `open-settings` synthesizes a click on the sidebar settings
+  trigger (located by `aria-haspopup` plus its localized name). These are
+  best-effort against current DSH markup; each is the first thing to swap if
+  DSH ever exposes a public API for it. See
+  [docs/hotkeys.md](docs/hotkeys.md).
 - **Persistence**: bindings are stored per browser profile in `localStorage`.
 - **Localization**: built-in labels and controls follow DSH's active English or
   Chinese locale.

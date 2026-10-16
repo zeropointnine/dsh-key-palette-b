@@ -18,6 +18,7 @@ anchors and should be reverified after relevant DSH UI changes.
 | `session-prev` | `Mod+Shift+[` |
 | `session-next` | `Mod+Shift+]` |
 | `toggle-sidebar` | `Mod+Shift+E` |
+| `show-conversation` | Unbound |
 | `toggle-right-sidebar` | Unbound |
 | `focus-composer` | Unbound |
 | `focus-search` | `Mod+Shift+F` |
@@ -26,8 +27,10 @@ anchors and should be reverified after relevant DSH UI changes.
 | `cycle-theme` | `Mod+Shift+K` |
 | `cycle-locale` | Unbound |
 
-The bracket shortcuts are stored as `Mod+Shift+BracketLeft` and
-`Mod+Shift+BracketRight`, so matching uses physical bracket keys across keyboard
+Defaults are written in readable `Mod+…` notation and converted once to the
+canonical stored form: physical key plus exact modifiers, e.g. `Mod+,` becomes
+`Ctrl+Comma` (`Meta+Comma` on macOS) and `Mod+Shift+[` becomes
+`Ctrl+Shift+BracketLeft`. Matching therefore uses physical keys across keyboard
 layouts. Browser- or OS-reserved combinations may not reach the page.
 
 ## Service-based actions
@@ -37,15 +40,11 @@ layouts. Browser- or OS-reserved combinations may not reach the page.
 | `new-session` | `uiWorkspace.startSession()` starts a session in the current or most recent workspace. |
 | `session-prev` / `session-next` | `uiWorkspace.openSession(id)` opens a neighbor in a snapshot ordered through the `sessions` and `workspaces` services. The order remains frozen for five seconds while switching. |
 | `toggle-sidebar` | `layout.toggleSidebar()` collapses or expands the left workspace column. |
+| `show-conversation` | `layout.selectPanel(null)` closes a full-pane main panel (Plugins, Schedules, or a plugin page such as Token Usage) and returns to the Conversation, which keeps its session. These panels have no close control of their own. |
 | `toggle-right-sidebar` | `sidebarRight.toggleExpanded()` expands or collapses the right sidebar. The sidebar owns its presentation state; the layout store is only a downstream synchronization target. |
 | `open-workspace` | `uiWorkspace.pickDirectory()`, `workspaces.create()`, and `uiWorkspace.openWorkspace()` implement the directory-picker, registration, and open flow. |
 | `cycle-theme` | The theme service cycles `light → dark → system`. |
 | `cycle-locale` | The locale service cycles through all installed locales. |
-
-`show-conversation`, implemented with `layout.selectPanel(null)`, remains behind
-`FEATURE_SHOW_CONVERSATION = false` and is not registered in the stock action
-list. No stock DSH install currently registers a main-slot panel that would make
-this action useful.
 
 ## DOM-based actions
 

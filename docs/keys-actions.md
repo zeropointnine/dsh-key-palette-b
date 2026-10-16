@@ -185,18 +185,29 @@ ctx.effect(() => unsubscribe);
 - The palette trigger is fixed at **Cmd+/** on macOS and **Ctrl+/** elsewhere;
   the equivalent full-width slash form is also accepted.
 - User action bindings must include Ctrl, Cmd/Meta, or Alt when recorded.
-- While recording, the UI rejects a combination already assigned to another
-  currently registered action. Persisted duplicates are not normalized; if one
-  exists, the first registered matching action runs.
+- A binding is a physical key (`KeyboardEvent.code`, US-layout names) plus the
+  exact set of modifiers, stored canonically, e.g. `Ctrl+Shift+KeyK`. Matching,
+  conflict checks, and display all use that one form, so a combination is
+  either the same shortcut or a different one; there are no near-duplicates.
+- Each combination belongs to at most one action. Recording rejects a
+  combination held by another registered action. A combination saved for an
+  action that is not currently registered is taken over by the new binding.
+- On load, stored bindings are converted to the canonical form; unreadable
+  values, the palette trigger, and later duplicates of an already-held
+  combination are unbound with a console warning. Built-in actions claim their
+  combinations before other plugins' actions.
+- AltGr input is never matched or recorded, so it keeps typing characters.
 - Dispatch uses one capture-phase `window` `keydown` listener.
 - A matched event has `preventDefault()` called before the action runs.
 - Repeated and IME-composition key events are ignored.
 - Browser- or operating-system-reserved combinations may never reach the page;
   for example, a browser may consume **Cmd+S** first.
 - Bindings are local to the current browser profile and are stored under
-  `dsh.key-palette-b.v1` in `localStorage`.
+  `dsh.key-palette-b.v2` in `localStorage`. Data under the earlier
+  `dsh.key-palette-b.v1` key is converted on first load and left unchanged.
 - Resetting shortcuts restores built-in defaults but preserves bindings for
-  actions contributed by other plugins.
+  actions contributed by other plugins, except those holding a combination a
+  restored default reclaims; those are unbound.
 
 ## Complete JavaScript example
 
