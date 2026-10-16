@@ -144,15 +144,18 @@ TypeScript integration guide.
 - **Dispatch**: one capture-phase `window` `keydown` listener matches bindings
   and invokes actions. Repeated and IME-composition events are ignored.
 - **Action backends**: most built-ins call public `ctx` services
-  (`uiWorkspace`, `layout`, `sidebarRight`, theme, locale). Three are
+  (`uiWorkspace`, `layout`, `sidebarRight`, theme, locale). Two are
   deliberate DOM reach-outs where no service or event exists:
-  `focus-composer` focuses the `[data-composer-input]` element directly,
+  `focus-composer` focuses the `[data-composer-input]` element directly, and
   `focus-search` reads `[data-sidebar-collapsed]`, toggles the sidebar, and
   clicks the search button by its localized accessible name after the column
-  slide, and `open-settings` synthesizes a click on the sidebar settings
-  trigger (located by `aria-haspopup` plus its localized name). These are
-  best-effort against current DSH markup; each is the first thing to swap if
-  DSH ever exposes a public API for it. See
+  slide. These are best-effort against current DSH markup; each is the first
+  thing to swap if DSH ever exposes a public API for it. `open-settings`
+  runs DSH's own `settings.open` command by id through the `shortcuts`
+  service's registry (a non-public field, feature-checked), so it works even
+  when that command has no key binding (the web Linux default). It falls
+  back to replaying the command's binding as a keydown, then to clicking the
+  legacy sidebar Settings button on older shells. See
   [docs/hotkeys.md](docs/hotkeys.md).
 - **Persistence**: bindings are stored per browser profile in `localStorage`.
 - **Localization**: built-in labels and controls follow DSH's active English or

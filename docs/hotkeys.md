@@ -55,7 +55,7 @@ reach:
 |---|---|
 | `focus-composer` | Focuses the Lexical editor root identified by the purpose-built `[data-composer-input]` attribute. |
 | `focus-search` | Reads `data-sidebar-collapsed`, expands through `layout.toggleSidebar()` when needed, waits for the 300 ms column transition, then clicks the session-search button identified by its English or Chinese accessible name. |
-| `open-settings` | Clicks the sidebar Settings trigger identified by `button[aria-haspopup="dialog"]` and its English or Chinese accessible name. |
+| `open-settings` | Runs DSH's `settings.open` command by id via `ctx.get('shortcuts').registry.invoke()`, the path DSH Desktop's native menu uses. This ignores key bindings, so it works when `settings.open` is unbound (web Linux has no default). The modal context mirrors DSH's keyboard adapter, so the action toggles Settings closed when it is on top and is blocked under another modal. `registry` is not public API, so the call is feature-checked. Fallbacks: replay the command's binding from `shortcuts.catalog` as a synthetic `keydown` (the palette ignores its own replay), then click the legacy `button[aria-haspopup="dialog"]` Settings trigger by its English or Chinese accessible name. |
 
 If a target is absent because the relevant UI is unavailable or its markup has
 changed, the action logs a `[keys-palette]` warning and performs no destructive
