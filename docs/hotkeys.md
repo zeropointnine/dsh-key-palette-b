@@ -3,7 +3,7 @@
 The palette opens with **`Mod+/`**, meaning `Cmd+/` on macOS and `Ctrl+/`
 elsewhere. The equivalent full-width slash form, `Mod+／`, is also accepted.
 Every registered action can be bound, rebound, or cleared in the palette or
-under **Settings → Shortcuts**.
+under **Settings → Key palette**.
 
 Built-ins fall into three groups by mechanism: actions that use public DSH client
 services, actions that run DSH's own shortcut commands by id, and actions that

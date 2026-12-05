@@ -31,7 +31,7 @@ In the browser:
    actions; external bindings are preserved unless a restored default needs
    the same key, in which case the external binding is cleared.
 
-The same binding UI is available under **Settings → Shortcuts**. Bindings
+The same binding UI is available under **Settings → Key palette**. Bindings
 persist in `localStorage` under `dsh.key-palette-b.v2`; older
 `dsh.key-palette-b.v1` data is converted on first load and left in place.
 

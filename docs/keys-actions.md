@@ -16,7 +16,7 @@ ctx.provide("keys.actions", registry);
 
 Other plugins obtain that registry with `ctx.get("keys.actions")` and register
 their actions. Registered actions automatically appear in the **Cmd+/** palette
-(**Ctrl+/** on non-macOS platforms) and in **Settings → Shortcuts**.
+(**Ctrl+/** on non-macOS platforms) and in **Settings → Key palette**.
 
 ## Minimal integration
 

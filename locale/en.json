@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Key palette",
-    "description": "A floating shortcut palette on Cmd+/ (Ctrl+/ elsewhere): view registered actions and bind shortcuts to them. Built-ins cover sessions, sidebars, settings, theme, and language; other plugins can register actions through the keys.actions API. Bindings are stored per browser profile, and the same binding UI lives under Settings → Shortcuts."
+    "description": "A floating shortcut palette on Cmd+/ (Ctrl+/ elsewhere): view registered actions and bind shortcuts to them. Built-ins cover sessions, sidebars, settings, theme, and language; other plugins can register actions through the keys.actions API. Bindings are stored per browser profile, and the same binding UI lives under Settings → Key palette."
   }
 }
