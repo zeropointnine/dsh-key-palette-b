@@ -5,10 +5,11 @@ elsewhere. The equivalent full-width slash form, `Mod+／`, is also accepted.
 Every registered action can be bound, rebound, or cleared in the palette or
 under **Settings → Shortcuts**.
 
-Built-ins fall into two groups by mechanism: actions that use public DSH client
-services and actions that must interact with the DOM because DSH does not expose
-a service, event, or route for the behavior. DOM-based actions depend on markup
-anchors and should be reverified after relevant DSH UI changes.
+Built-ins fall into three groups by mechanism: actions that use public DSH client
+services, actions that run DSH's own shortcut commands by id, and actions that
+must interact with the DOM because DSH does not expose a service, event, or
+route for the behavior. DOM-based actions depend on markup anchors and should be
+reverified after relevant DSH UI changes.
 
 ## Defaults
 
@@ -46,16 +47,29 @@ layouts. Browser- or OS-reserved combinations may not reach the page.
 | `cycle-theme` | The theme service cycles `light → dark → system`. |
 | `cycle-locale` | The locale service cycles through all installed locales. |
 
+## Command-based actions
+
+These run DSH's own shortcut commands by id through `ctx.get('shortcuts').registry.invoke()`,
+the path DSH Desktop's native menu uses. That ignores key bindings, so the actions work
+when the command is unbound — web Linux has no default binding for either command. The modal
+context mirrors DSH's keyboard adapter, so each command's own modal guard applies exactly
+like the real key, and a blocked press is deliberately not overridden by a fallback.
+`registry` is not public API, so the call is feature-checked. Both actions fall back to
+replaying the command's binding from `shortcuts.catalog` as a synthetic `keydown` (the
+palette ignores its own replay).
+
+| Action | Mechanism |
+|---|---|
+| `open-settings` | Runs `settings.open`, which toggles Settings closed when it is the top modal and is blocked under another modal. Last resort for older shells: click the legacy `button[aria-haspopup="dialog"]` Settings trigger by its English or Chinese accessible name. Current shells render no such button — the account plugin occupies `settings.launcher`. |
+| `focus-search` | Runs `session.search`; ui-workspace's WorkspaceBrowser owns the expand / slide / focus sequence, so the action is locale-independent. Last resort for shells without the command: read `data-sidebar-collapsed`, expand through `layout.toggleSidebar()` when needed, wait for the 300 ms column transition, then click the session-search button by its accessible name in all eight DSH locales. |
+
 ## DOM-based actions
 
-These actions target component-local UI state that current DSH services cannot
-reach:
+These target component-local UI state that current DSH services cannot reach:
 
 | Action | Mechanism |
 |---|---|
 | `focus-composer` | Focuses the Lexical editor root identified by the purpose-built `[data-composer-input]` attribute. |
-| `focus-search` | Reads `data-sidebar-collapsed`, expands through `layout.toggleSidebar()` when needed, waits for the 300 ms column transition, then clicks the session-search button identified by its English or Chinese accessible name. |
-| `open-settings` | Runs DSH's `settings.open` command by id via `ctx.get('shortcuts').registry.invoke()`, the path DSH Desktop's native menu uses. This ignores key bindings, so it works when `settings.open` is unbound (web Linux has no default). The modal context mirrors DSH's keyboard adapter, so the action toggles Settings closed when it is on top and is blocked under another modal. `registry` is not public API, so the call is feature-checked. Fallbacks: replay the command's binding from `shortcuts.catalog` as a synthetic `keydown` (the palette ignores its own replay), then click the legacy `button[aria-haspopup="dialog"]` Settings trigger by its English or Chinese accessible name. |
 
 If a target is absent because the relevant UI is unavailable or its markup has
 changed, the action logs a `[keys-palette]` warning and performs no destructive
