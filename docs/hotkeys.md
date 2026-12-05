@@ -41,7 +41,7 @@ layouts. Browser- or OS-reserved combinations may not reach the page.
 | `new-session` | `uiWorkspace.startSession()` starts a session in the current or most recent workspace. |
 | `session-prev` / `session-next` | `uiWorkspace.openSession(id)` opens a neighbor in a snapshot ordered through the `sessions` and `workspaces` services. The order remains frozen for five seconds while switching. |
 | `toggle-sidebar` | `layout.toggleSidebar()` collapses or expands the left workspace column. |
-| `show-conversation` | `layout.selectPanel(null)` closes a full-pane main panel (Plugins, Schedules, or a plugin page such as Token Usage) and returns to the Conversation, which keeps its session. These panels have no close control of their own. |
+| `show-conversation` | `layout.selectPanel(null)` closes a full-pane main panel (Plugins, Schedules, or a plugin page such as Token Usage) and returns to the Conversation, which keeps its session. These panels have no close control of their own. A conversation view tab (Trajectory, a plugin's Usage tab) is separate state the layout store never holds, so the action also switches a non-Chat tab back to Chat — see DOM-based actions below. |
 | `toggle-right-sidebar` | `sidebarRight.toggleExpanded()` expands or collapses the right sidebar. The sidebar owns its presentation state; the layout store is only a downstream synchronization target. |
 | `open-workspace` | `uiWorkspace.pickDirectory()`, `workspaces.create()`, and `uiWorkspace.openWorkspace()` implement the directory-picker, registration, and open flow. |
 | `cycle-theme` | The theme service cycles `light → dark → system`. |
@@ -70,6 +70,7 @@ These target component-local UI state that current DSH services cannot reach:
 | Action | Mechanism |
 |---|---|
 | `focus-composer` | Focuses the Lexical editor root identified by the purpose-built `[data-composer-input]` attribute. |
+| `show-conversation` | After closing a full-pane panel, if the conversation tab strip (`[data-conversation-tabs]`) is rendered and Chat is not the selected tab, clicks the strip's first `button[role="tab"]` — DSH's own `selectView` path. The strip's ordering always seats Chat first, and it renders only with two or more tabs, so the anchor and the no-op are both safe. The per-session view preference lives in ui-conversation's session store, which no public service or shortcut command reaches. |
 
 If a target is absent because the relevant UI is unavailable or its markup has
 changed, the action logs a `[keys-palette]` warning and performs no destructive
