@@ -18,7 +18,8 @@
  * ```
  *
  * Registered actions appear automatically in the floating palette
- * (Cmd+/) and in Settings → 快捷键, where users bind key combinations.
+ * (Cmd+/) and in Settings → Key palette / 快捷键面板, where users bind key
+ * combinations.
  */
 
 /** One bindable behavior contributed to the registry. */
