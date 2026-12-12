@@ -58,7 +58,7 @@ saved user binding takes precedence over its default.
 | `toggle-sidebar` | Toggle Sidebar | `Mod+Shift+E` |
 | `show-conversation` | Show Conversation | Unbound |
 | `toggle-right-sidebar` | Toggle Right Sidebar | Unbound |
-| `focus-composer` | Focus Composer | Unbound |
+| `focus-composer` | Focus message input | Unbound |
 | `focus-search` | Focus Session Search | `Mod+Shift+F` |
 | `open-workspace` | Open Workspace | Unbound |
 | `open-settings` | Open Settings | `Mod+,` |

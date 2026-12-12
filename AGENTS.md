@@ -41,6 +41,11 @@ DSH uses these words at different levels; actions and docs must match:
   it — only a DOM click on the tab button (the strip is
   `[data-conversation-tabs]`, Chat is always the first `button[role="tab"]`,
   and the strip renders only with ≥2 tabs).
+- **Composer** — the message input at the bottom of the Conversation (not of
+  the Chat tab; it stays whichever view tab is open). "Composer" in code,
+  comments, and mechanism docs (`focus-composer`, `[data-composer-input]`);
+  "message input" / 消息输入框 in user-facing strings, matching DSH's own
+  shortcut reference ("Message input" / 消息输入). Never "chat input box".
 
 State-location rule of thumb: `layout.selectPanel(id|null)` touches ONLY the
 main-panel selection. It is a no-op when the Conversation is already selected
