@@ -64,7 +64,7 @@ Reference for DSH internals: the harness checkout at
 ## DOM reach-outs (last resort, documented pattern)
 
 Some behaviors have no service, event, or route; those actions click or focus
-DOM directly. Current anchors, all re-verified against DSH 0.2.x:
+DOM directly. Current anchors, all re-verified against DSH 0.3.0-rc.1:
 
 - `[data-composer-input]` — Lexical editor root (`focus-composer`).
 - `[data-conversation-tabs]` + `button[role="tab"]` — tab strip (`show-conversation`).
@@ -112,7 +112,7 @@ DOM-based-actions table. Every DOM action must degrade to a logged
   the plugin row). Takes effect on next `dsh` start.
 - Double-mount guard: `window.__dshKeysPaletteMounted` — two install channels
   at once log a warning and skip the duplicate.
-- `engines.dsh` is capped at `>=0.2.0 <=0.2.2`. Raise the cap only after
+- `engines.dsh` is capped at `>=0.2.0 <=0.3.0`. Raise the cap only after
   verifying against the newer DSH (especially the DOM anchors above).
 
 ## Docs and commits
