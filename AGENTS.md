@@ -73,6 +73,10 @@ DOM directly. Current anchors, all re-verified against DSH 0.3.0-rc.1:
 
 - `[data-composer-input]` — Lexical editor root (`focus-composer`).
 - `[data-conversation-tabs]` + `button[role="tab"]` — tab strip (`show-conversation`).
+- `[role="dialog"][aria-modal="true"]` (ui-primitives `modalSelector`) — counted
+  only, to pace the dialog-close loop (`closeOverlays`, used by
+  `show-conversation` and `focus-composer`); the closing itself is
+  ui-primitives' `closeTopModal(document)`, never a DOM click or synthetic key.
 - `[data-sidebar-collapsed]` — frame sidebar state (`focus-search` expand).
 - `button[aria-haspopup="dialog"]` + localized name — legacy settings trigger
   (`open-settings` last resort; current shells render none).
