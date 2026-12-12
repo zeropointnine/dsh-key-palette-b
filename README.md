@@ -77,7 +77,8 @@ and maintenance notes.
 ### Session previous/next
 
 `session-prev` and `session-next` walk sessions in **recently touched order**,
-newest first. Archived, blank, and subagent sessions are skipped. Opening a
+newest first. Archived, blank, subagent, and side-conversation sessions are
+skipped, matching what the sidebar hides. Opening a
 session does not itself count as touching it; only durable messages change that
 order. The ordering is also frozen for five seconds after each previous/next
 press so background activity cannot reorder the list during a burst. The walk
