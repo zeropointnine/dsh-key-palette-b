@@ -21,7 +21,8 @@ dsh plugin --profile web add github:zeropointnine/dsh-key-palette-b
 
 Restart `dsh` after installation. Append `#<commit-or-tag>` to pin a version.
 
-Requires DSH `>=0.2.0 <=0.3.0`, verified through v0.3.0-rc.1. Later releases
+Requires DSH `>=0.2.0 <=0.4.0`, verified through v0.4.0-rc.1 (including the
+0.3 line). Later releases
 are untested; because the palette's DOM-based actions depend on DSH markup
 anchors, the cap stays at the last verified release until it is reverified.
 The declared range is checked against the running DSH version at install and

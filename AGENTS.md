@@ -54,7 +54,11 @@ main-panel selection. It is a no-op when the Conversation is already selected
 ## Services and the inject gate
 
 `apply()` is gated on `inject = ["layout", "locale", "sessions", "slots",
-"theme", "timer", "uiWorkspace", "workspaces"]` (top of client.js). Services
+"theme", "uiWorkspace", "workspaces"]` (top of client.js). The timer service
+is deliberately NOT in the gate: its key was renamed `timer` -> `std:timer`
+in DSH 0.4.0-alpha.2, so gating on either key would block activation on the
+other line; the palette's one timer use resolves whichever key exists at call
+time (`resolveTimer()`, feature-checked, immediate hide without one). Services
 outside that list (e.g. `shortcuts`, `sidebarRight`, `keys.actions` from other
 plugins) are reached at call time with `ctx.get(...)` and feature-checked —
 never assume they exist. A missing `layout`/`uiWorkspace` is a silent no-op by
@@ -69,7 +73,10 @@ Reference for DSH internals: the harness checkout at
 ## DOM reach-outs (last resort, documented pattern)
 
 Some behaviors have no service, event, or route; those actions click or focus
-DOM directly. Current anchors, all re-verified against DSH 0.3.0-rc.1:
+DOM directly. Current anchors, all re-verified against DSH 0.4.0-rc.1
+(0.3-line anchors unchanged; `MODAL_SELECTOR` now also matches
+`[data-menu-popup]`, and the Russian `SEARCH_BUTTON_LABELS` entry tracks the
+current `Поиск сессий`):
 
 - `[data-composer-input]` — Lexical editor root (`focus-composer`).
 - `[data-conversation-tabs]` + `button[role="tab"]` — tab strip (`show-conversation`).
@@ -121,7 +128,7 @@ DOM-based-actions table. Every DOM action must degrade to a logged
   the plugin row). Takes effect on next `dsh` start.
 - Double-mount guard: `window.__dshKeysPaletteMounted` — two install channels
   at once log a warning and skip the duplicate.
-- `engines.dsh` is capped at `>=0.2.0 <=0.3.0`. Raise the cap only after
+- `engines.dsh` is capped at `>=0.2.0 <=0.4.0`. Raise the cap only after
   verifying against the newer DSH (especially the DOM anchors above).
 
 ## Docs and commits
